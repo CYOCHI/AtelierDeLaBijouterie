@@ -24,8 +24,8 @@ export function middleware(request: NextRequest) {
     // HSTS - Force HTTPS
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
     
-    // Content Security Policy - Renforcée
-    "Content-Security-Policy": [
+    // Content Security Policy - Renforcée (temporairement assouplie pour le développement)
+    "Content-Security-Policy": process.env.NODE_ENV === "production" ? [
       "default-src 'self'",
       "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://fonts.googleapis.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com",
@@ -36,7 +36,7 @@ export function middleware(request: NextRequest) {
       "base-uri 'self'",
       "form-action 'self'",
       "upgrade-insecure-requests",
-    ].join("; "),
+    ].join("; ") : undefined,
     
     // Cross-Origin Embedder Policy
     "Cross-Origin-Embedder-Policy": "require-corp",
@@ -51,9 +51,11 @@ export function middleware(request: NextRequest) {
     "X-DNS-Prefetch-Control": "on",
   };
 
-  // Apply security headers
+  // Apply security headers (skip undefined values)
   Object.entries(securityHeaders).forEach(([key, value]) => {
-    response.headers.set(key, value);
+    if (value !== undefined) {
+      response.headers.set(key, value);
+    }
   });
 
   // Protection contre les attaques de timing

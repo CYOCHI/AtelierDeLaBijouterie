@@ -22,7 +22,7 @@ export default function Portfolio() {
     : jewels.filter((j) => (j.category || "Autres") === filter);
 
   return (
-    <div className="min-h-screen py-12 sm:py-16 md:py-24">
+    <div className="min-h-screen py-12 sm:py-16 md:py-24 relative">
       <div className="container mx-auto px-4 sm:px-6">
         {/* Hero Section */}
         <motion.div
@@ -31,12 +31,6 @@ export default function Portfolio() {
           variants={fadeInUp}
           className="text-center mb-12 sm:mb-16"
         >
-          <motion.div
-            variants={fadeInUp}
-            className="inline-block mb-4 sm:mb-6"
-          >
-            <span className="text-gold text-4xl sm:text-5xl md:text-6xl font-display" aria-hidden="true">✦</span>
-          </motion.div>
           <motion.h1
             variants={fadeInUp}
             className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-display font-bold text-charcoal mb-4 sm:mb-6"
@@ -67,10 +61,10 @@ export default function Portfolio() {
               role="tab"
               aria-selected={filter === category}
               aria-controls={`category-${category}`}
-              className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium transition-all duration-300 focus-visible-ring text-sm sm:text-base ${
+              className={`px-5 sm:px-7 py-2.5 sm:py-3 rounded-full font-medium transition-all duration-300 focus-visible-ring text-sm sm:text-base border ${
                 filter === category
-                  ? "bg-gold text-charcoal shadow-luxury scale-105"
-                  : "bg-white text-charcoal hover:bg-gold/10 hover:scale-105 shadow-sm"
+                  ? "bg-gold text-charcoal border-gold shadow-luxury scale-105"
+                  : "bg-white text-charcoal border-charcoal/20 hover:bg-gold/15 hover:border-gold/30 hover:scale-105 shadow-sm"
               }`}
             >
               {category === "all" ? "Tous" : category}
@@ -103,7 +97,7 @@ export default function Portfolio() {
               }}
               aria-label={`Voir les détails de ${jewel.title}`}
             >
-              <div className="relative overflow-hidden rounded-2xl bg-white shadow-luxury hover:shadow-luxury-hover transition-all duration-500">
+              <div className="relative overflow-hidden rounded-2xl bg-white shadow-luxury hover:shadow-luxury-hover transition-all duration-500 border border-charcoal/5">
                 <div className="relative aspect-square overflow-hidden">
                   <Image
                     src={jewel.image}
@@ -114,7 +108,7 @@ export default function Portfolio() {
                     placeholder="blur"
                     blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=="
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
                     <h3 className="text-white font-display font-semibold text-lg mb-1">
                       {jewel.title}
@@ -124,11 +118,11 @@ export default function Portfolio() {
                     </p>
                   </div>
                 </div>
-                <div className="p-4 sm:p-5">
+                <div className="p-5 sm:p-6">
                   <h3 className="text-lg sm:text-xl font-display font-semibold text-charcoal mb-2 group-hover:text-gold transition-colors">
                     {jewel.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-charcoal/70 line-clamp-2">
+                  <p className="text-xs sm:text-sm text-charcoal/75 line-clamp-2 leading-relaxed">
                     {jewel.description}
                   </p>
                 </div>

@@ -32,7 +32,6 @@ const repairFormSchema = z.object({
   phone: z.string().optional(),
   repairType: z.enum([
     "nettoyage",
-    "sertissage",
     "mise-a-taille",
     "restauration",
     "autre",

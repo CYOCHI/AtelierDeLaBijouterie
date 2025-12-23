@@ -17,16 +17,16 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Bijouterie d'Art - Réparation & Création de Bijoux | Montpellier, Hérault (34)",
+  title: "L'Art de la Bijouterie - Réparation & Création de Bijoux | Montpellier, Hérault (34)",
   description: "Artisan joaillier spécialisé dans la réparation, restauration et création de bijoux. Service de réparation de bijoux à Montpellier, Béziers et dans tout l'Hérault (34).",
   keywords: ["bijouterie", "réparation bijoux", "joaillier Montpellier", "artisan joaillier Hérault", "restauration bijoux anciens", "Béziers", "34"],
-  authors: [{ name: "Bijouterie d'Art" }],
+  authors: [{ name: "L'Art de la Bijouterie" }],
   openGraph: {
-    title: "Bijouterie d'Art - Réparation & Création de Bijoux",
+    title: "L'Art de la Bijouterie - Réparation & Création de Bijoux",
     description: "Artisan joaillier spécialisé dans la réparation, restauration et création de bijoux à Montpellier et dans l'Hérault (34).",
     type: "website",
     locale: "fr_FR",
-    siteName: "Bijouterie d'Art",
+    siteName: "L'Art de la Bijouterie",
   },
   robots: {
     index: true,
@@ -39,12 +39,13 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
-    themeColor: "#D4AF37",
-  },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#C9A961",
 };
 
 export default function RootLayout({
@@ -59,7 +60,7 @@ export default function RootLayout({
           Aller au contenu principal
         </a>
         <Header />
-        <main id="main-content" className="min-h-screen" role="main">
+        <main id="main-content" className="min-h-screen relative" role="main">
           {children}
         </main>
         <Footer />

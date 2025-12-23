@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -12,7 +12,6 @@ const repairSchema = z.object({
   phone: z.string().optional(),
   repairType: z.enum([
     "nettoyage",
-    "sertissage",
     "mise-a-taille",
     "restauration",
     "autre",
@@ -20,7 +19,7 @@ const repairSchema = z.object({
     required_error: "Veuillez sélectionner un type de réparation",
   }),
   description: z.string().min(10, "Veuillez décrire votre demande (minimum 10 caractères)"),
-  image: z.instanceof(FileList).optional(),
+  image: z.any().optional(),
 });
 
 type RepairFormData = z.infer<typeof repairSchema>;
@@ -29,6 +28,7 @@ export default function RepairForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const {
     register,
@@ -38,6 +38,15 @@ export default function RepairForm() {
   } = useForm<RepairFormData>({
     resolver: zodResolver(repairSchema),
   });
+
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   const onSubmit = async (data: RepairFormData) => {
     setIsSubmitting(true);
@@ -68,8 +77,16 @@ export default function RepairForm() {
       setSubmitSuccess(true);
       reset();
       
+      // Nettoyer le timeout précédent s'il existe
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      
       // Réinitialiser le message de succès après 5 secondes
-      setTimeout(() => setSubmitSuccess(false), 5000);
+      timeoutRef.current = setTimeout(() => {
+        setSubmitSuccess(false);
+        timeoutRef.current = null;
+      }, 5000);
     } catch (error) {
       setSubmitError(
         error instanceof Error 
@@ -151,7 +168,6 @@ export default function RepairForm() {
           >
             <option value="">Sélectionnez un type</option>
             <option value="nettoyage">Nettoyage</option>
-            <option value="sertissage">Sertissage / Remontage</option>
             <option value="mise-a-taille">Mise à taille</option>
             <option value="restauration">Restauration bijoux anciens</option>
             <option value="autre">Autre</option>

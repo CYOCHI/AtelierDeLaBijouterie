@@ -35,3 +35,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# fichiers de développement
+*.ps1
+scripts/
+TROUBLESHOOTING.md
+SETUP.md
+img/
+logo/
+
